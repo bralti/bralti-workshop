@@ -1,0 +1,12 @@
+# Local workshop state (should not be committed to this plugin repo)
+.workshop/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+.venv/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
