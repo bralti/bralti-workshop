@@ -1,0 +1,36 @@
+{
+  "name": "bralti-workshop",
+  "version": "1.2.1",
+  "description": "Multi-agent AI engineering workshop plugin for Antigravity — /bralti brain & /bralti go with specialized leads, quality gates, deterministic workflows, and safety hooks.",
+  "license": "MIT",
+  "author": "IBRAHEEM MOKHALALATI <https://github.com/bralti>",
+  "homepage": "https://github.com/bralti/bralti-workshop",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bralti/bralti-workshop.git"
+  },
+  "bin": {
+    "bralti-workshop": "./bin/cli.js",
+    "bralti": "./bin/cli.js"
+  },
+  "files": [
+    "bin/",
+    "skills/",
+    "plugin.json",
+    "hooks.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "antigravity",
+    "antigravity-plugins",
+    "agent-skills",
+    "ai-agents",
+    "multi-agent",
+    "orchestrator",
+    "bralti"
+  ]
+}

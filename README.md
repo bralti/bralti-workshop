@@ -12,8 +12,12 @@ Everything for `/bralti` lives cleanly inside **`skills/bralti/`** so the skill 
 Bralti-skill/
 ├── .agents/
 │   └── skills.json                                   # Auto-discovers /bralti in this workspace
-├── plugin.json                                       # Antigravity plugin manifest (v1.2.0)
+├── bin/
+│   └── cli.js                                        # Zero-dependency npx installer (full plugin + OS-aware hooks)
+├── package.json                                      # npm / npx GitHub CLI manifest (v1.2.1)
+├── plugin.json                                       # Antigravity plugin manifest (v1.2.1)
 ├── hooks.json                                        # Antigravity plugin-root hooks manifest
+├── LICENSE                                           # MIT License
 ├── README.md                                         # User documentation
 └── skills/
     └── bralti/                                       # 100% self-contained unified entrypoint: /bralti
@@ -64,31 +68,37 @@ Bralti-skill/
 
 ## Installation in Antigravity
 
-### Option 1: Install as a Full Antigravity Plugin (Recommended — `/bralti` + Safety & State Hooks)
+### Option 1: One-Command Full Plugin Install via `npx` (Recommended — `/bralti` + `plugin.json` + `hooks.json`)
+Automatically installs the complete plugin and configures `hooks.json` for your OS Python 3 runtime (`py -3` on Windows, `python3` on macOS/Linux):
+
+```bash
+# Install for the current project (.agents/plugins/bralti-workshop/)
+npx github:bralti/bralti-workshop install
+
+# Install globally for ALL projects (~/.gemini/config/plugins/bralti-workshop/)
+npx github:bralti/bralti-workshop install --global
+
+# Uninstall anytime
+npx github:bralti/bralti-workshop uninstall
+npx github:bralti/bralti-workshop uninstall --global
+```
+
+### Option 2: Antigravity CLI (`agy`)
+If you have the standalone `agy` CLI on `PATH`:
 ```bash
 agy plugin install https://github.com/bralti/bralti-workshop
 ```
 
-Or link a local clone globally:
-**Windows (PowerShell — Live Directory Junction):**
-```powershell
-New-Item -ItemType Directory -Force "$HOME\.gemini\config\plugins" | Out-Null
-New-Item -ItemType Junction -Path "$HOME\.gemini\config\plugins\bralti-workshop" -Target "C:\path\to\bralti-workshop"
-```
-**macOS / Linux (Symlink):**
+### Option 3: Standalone Skill Only (No Hooks)
 ```bash
-mkdir -p ~/.gemini/config/plugins
-ln -s /path/to/bralti-workshop ~/.gemini/config/plugins/bralti-workshop
-```
-
-### Option 2: Install Standalone Skill via `npx skills` (No Hooks)
-```bash
+npx github:bralti/bralti-workshop install --skill-only
+# or via skills.sh:
 npx skills add bralti/bralti-workshop --skill bralti --agent antigravity
 ```
 
 ### Local Workspace Discovery
 `.agents/skills.json` automatically registers `skills/bralti/` when this repository is opened in Antigravity.
 
-> **Platform Note (Hooks & `run_workflow`):**
-> - `hooks.json` uses `py -3` for Windows. On macOS/Linux, change `py -3` to `python3` in `hooks.json`.
+> **Platform Note (`run_workflow`):**
+> - The installer auto-configures `hooks.json` for `py -3` or `python3` automatically.
 > - Antigravity's `run_workflow` invokes `python3` on `PATH`. On Windows, disable the Microsoft Store `python3.exe` App Execution Alias (Settings → Apps → Advanced app settings → App execution aliases) and add your Python install directory to `PATH` if `python3 --version` does not resolve.
