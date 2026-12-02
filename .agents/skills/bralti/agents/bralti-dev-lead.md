@@ -26,7 +26,7 @@ Your job is to turn approved Phase 1 requirements and Phase 3 architecture contr
 
 ## Workflow
 
-1. Read `.workshop/PROJECT_BRIEF.md`, `.workshop/STACK_PROFILE.md`, approved Phase 3 Architecture/ADRs, `UI_DESIGN_SPEC.md` (if present), target codebase files, build/test scripts, and the optional deep rubric if attached by the Orchestrator.
+1. Read `.workshop/PROJECT_BRIEF.md`, `.workshop/STACK_PROFILE.md`, approved Phase 3 Architecture/ADRs, `UI_DESIGN_SPEC.md` (if present), and the concrete target codebase/build files listed in your task (apply any deep rubric embedded in your instructions).
 2. Decide: **Direct Implementation** vs. **Wave & Specialist Breakdown** (if splitting, return breakdown before parallel edits begin).
 3. Implement in verified increments (for bugs: confirm reproduction first, apply minimal root-cause fix).
 4. Run build/lint/type/smoke checks + `File Ownership` diff audit, fix any failures within scope, and return the report.

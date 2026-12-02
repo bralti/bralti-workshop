@@ -36,6 +36,6 @@ Whenever running or auditing benchmarks, verify all 5 rules (disclose any rule t
 
 ## 4. Verdict Thresholds & Failure-Slice Attribution
 
-- **`Achieved`:** 100% of `[Must]` objectives & `AC-*` verified `Met` by real evidence; zero unresolved critical/major defects; operational/rollback readiness confirmed.
-- **`Partially Achieved`:** Core `[Must]` value delivered, but non-fatal limitations, unbenchmarked local constraints, or `[Should]` compromises remain (documented transparently for user decision).
+- **`Achieved`:** 100% of `[Must]` objectives & `AC-*` verified `Met` by real evidence; zero unresolved critical/major defects; zero unexecuted `[Must]` **`Unproven Trust Boundaries`**; operational/rollback readiness confirmed.
+- **`Partially Achieved`:** Core `[Must]` value delivered, but non-fatal limitations, unbenchmarked local constraints, `[Should]` compromises, or an unexecuted **`Unproven Trust Boundary`** needing a live post-install smoke test remain (present the exact runnable smoke-test command clearly for user execution).
 - **`Not Achieved`:** Any `[Must]` objective failed or unverified due to a real defect → attribute root cause cleanly (`Implementation / Phase 4`, `Architecture / Phase 3`, `Requirements / Phase 1`, `Test Blind Spot / Phase 5`, or `Environment`) and recommend returning to that exact phase.

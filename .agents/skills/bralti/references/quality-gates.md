@@ -19,17 +19,16 @@ Every major phase in **Standard** and **Full** tiers (and risky changes in **Lit
 
 An author's "done" message is **never** proof of correctness.
 
-### When Independent Review Is Mandatory
-- **Full tier:** Required for all 6 Quality Gates.
-- **Standard tier:** Required for Architecture (if present), Implementation, and Testing/Evaluation gates.
-- **Lite tier:** Required whenever changes touch security, auth, persistence/migrations, public APIs, or concurrency.
+### When Independent Review Is Mandatory (Quota-Conscious Scaling)
+- **Full tier (`--full`):** Required for all 6 Quality Gates.
+- **Standard tier (`--standard`, Default):** Consolidated into **2 high-leverage independent reviews** to conserve quota without sacrificing verification: **(1) Post-Architecture Gate 3** (if architecture changed) and **(2) Combined Implementation + Testing Gate 4/5** before delivery.
+- **Lite tier (`--lite`):** Required whenever changes touch security, auth, OS/privilege boundaries, persistence/migrations, public APIs, or concurrency.
 
 ### How to Run an Independent Review
-1. Dispatch **`bralti-reviewer`** (strictly read-only subagent that did **not** author the deliverable).
-2. Pass exact paths to:
+1. Dispatch **`bralti-reviewer`** (strictly read-only subagent that did **not** author the deliverable) with the active Gate checklist embedded inline inside its `SystemPrompt` at `define_subagent` time.
+2. Pass **exact concrete file paths** (never unexpanded globs like `src/**`) to:
    - `.workshop/PROJECT_BRIEF.md` (or original task acceptance criteria),
-   - The deliverable(s) to inspect (files, diffs, test logs, architecture doc, or research report),
-   - The specific Gate Checklist below.
+   - The exact deliverable files, diffs, and execution logs to inspect.
 3. Require `bralti-reviewer` to return a condensed digest with:
    - **Verified Evidence** (what was actually inspected),
    - **Findings** classified as `Critical` (blocks PASS), `Major` (needs fix or documented justification), or `Minor` (non-blocking action item),
@@ -79,14 +78,14 @@ An author's "done" message is **never** proof of correctness.
 - [ ] **Tests-only integrity:** `git diff --stat` confirms QA touched **only** test/verification files—zero silent production code edits and zero weakened/skipped assertions.
 - [ ] **Deterministic & meaningful suites (F.I.R.S.T. / AAA):** Tests assert observable behavior with real failure power (no mocked-away SUT, no hardcoded `sleep()` timers, no shared mutable state).
 - [ ] **Real execution evidence:** Relevant test commands were actually executed via `run_command` with recorded pass/fail/skip counts and outputs.
-- [ ] **Defects & gaps disclosed:** All critical/major defects resolved and re-verified; untested areas and environment constraints disclosed honestly for Phase 6.
+- [ ] **Defects, Mock-Gaps & Live Smoke Tests disclosed:** All critical/major defects resolved and re-verified; every production security/OS/privilege guard disabled or mocked in tests is flagged as an **`Unproven Trust Boundary`** paired with a concrete runnable **Live Post-Install Smoke Test** command; untested areas disclosed honestly for Phase 6.
 
 ### Gate 6: Evaluation (`bralti-eval-lead`)
 - [ ] **Outcome-based validation (IEEE 1012 + GQM):** Every original objective, `[Must]` requirement, `AC-*`, and Phase 3 Fitness Function is scored against real observed evidence (zero vanity metrics).
 - [ ] **Benchmarking & metric rigor:** Performance/quality claims use tail percentiles (`p50/p95/p99`) and matched baselines with confounding factors disclosed, or explicitly marked `Not Measured`.
-- [ ] **Failure-slice & operational readiness:** Any gap is attributed cleanly to its root phase/environment; rollback viability, observability, and impact of Phase 5 `Untested Areas` are assessed honestly.
+- [ ] **Failure-slice & operational readiness:** Any gap is attributed cleanly to its root phase/environment; rollback viability, observability, and impact of Phase 5 `Untested Areas` and `Unproven Trust Boundaries` are assessed honestly.
 - [ ] **No code edits & clean separation:** Zero source-code edits by Evaluation Lead; completed verified outcomes are strictly separated from limitations and future recommendations.
-- [ ] **Justified final verdict:** Final conclusion (`Achieved` / `Partially Achieved` / `Not Achieved`) is directly supported by the GQM scorecard.
+- [ ] **Justified final verdict:** Final conclusion (`Achieved` / `Partially Achieved` / `Not Achieved`) is directly supported by the GQM scorecard; `Achieved` is **never** awarded while a `[Must]` **`Unproven Trust Boundary`** awaits its Live Smoke Test.
 
 ---
 

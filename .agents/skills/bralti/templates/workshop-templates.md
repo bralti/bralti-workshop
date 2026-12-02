@@ -167,7 +167,8 @@ Use these templates inside the target project's **`.workshop/`** directory for *
 ## 5. Verification & Testing Evidence
 - **Executed Checks & Tests:** <Exact commands run and observed pass/fail outputs>
 - **Independent Review Summary:** <Key `bralti-reviewer` gate verdicts>
-- **Untested Areas / Environment Limits:** <Explicit disclosure of anything not tested>
+- **Untested Areas & Environment Limits:** <Explicit disclosure of anything not tested>
+- **Unproven Trust Boundaries & Mandatory Live Smoke Tests:** <Any production security/OS/privilege guard disabled or mocked in tests + exact runnable live smoke-test command(s), or "None">
 
 ## 6. Evaluation Against Objectives
 | Objective / Criterion | Status | Observed Evidence |

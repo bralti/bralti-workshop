@@ -52,4 +52,4 @@ Evaluate the user's input against these **5 Readiness Axes** before writing the 
 ### Step 4: Confirm & Hand Off
 1. Show a short executive recap of the brief, highlighting any **Confirmed Assumptions** and **Explicit TBDs** deferred to `/bralti go`.
 2. Ask the user to confirm or tweak the brief.
-3. Once confirmed, tell the user the problem definition is complete and ready for **`/bralti go`** (in this conversation or a brand-new one).
+3. Once confirmed, tell the user the problem definition is complete and ready for **`/bralti go`** (or with an explicit tier flag: **`/bralti go --lite`**, **`/bralti go --standard`**, or **`/bralti go --full`**) in this conversation or a brand-new one.

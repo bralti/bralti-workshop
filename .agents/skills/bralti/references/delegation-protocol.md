@@ -4,27 +4,27 @@ Defines how `/bralti go` (`commands/go.md`) assigns tasks, registers permanent L
 
 ---
 
-## 1. Permanent Agent Roster & Least-Privilege Matrix
+## 1. Permanent Agent Roster, Inline Rubric Injection & Quota Tiering
 
-Register each needed permanent role once per session via `define_subagent` using the body of its file under `../agents/` as `SystemPrompt` (keeps parent context at zero cost when `/bralti` is idle), then launch via `invoke_subagent`:
+Register each needed permanent role once per session via `define_subagent`, **embedding** its `../agents/bralti-*.md` body **plus** the relevant concise rubric from `./roles/*.md` (on Standard/Full) or active Gate section from `./quality-gates.md` (for `bralti-reviewer`) directly inside `SystemPrompt`. Never ask a subagent to locate files inside `<SKILL_ROOT>`.
 
-| Role File (`../agents/`) | `Name` | `EnableWriteTools` | Mutates Code? | Primary Use |
-|---|---|---:|---|---|
-| [bralti-problem-analyst.md](../agents/bralti-problem-analyst.md) | `bralti-problem-analyst` | `false` | **No** | Codebase-grounded problem analysis, ISO 29148 requirements, gap & ambiguity audit |
-| [bralti-research-lead.md](../agents/bralti-research-lead.md) | `bralti-research-lead` | `false` | **No** | Technical/scientific research, alternative comparisons, cited recommendations |
-| [bralti-system-architect.md](../agents/bralti-system-architect.md) | `bralti-system-architect` | `false` | **No** | System architecture, component/API/DB design, traceable ADRs |
-| [bralti-dev-lead.md](../agents/bralti-dev-lead.md) | `bralti-dev-lead` | `true` | **Yes** | Implementation planning, specialist breakdown, coding, builds |
-| [bralti-qa-lead.md](../agents/bralti-qa-lead.md) | `bralti-qa-lead` | `true` | **Tests only** | Test strategy, test authoring, executed test verification, defect reports |
-| [bralti-eval-lead.md](../agents/bralti-eval-lead.md) | `bralti-eval-lead` | `true` (read-only checks only) | **No** | Outcome verification, benchmarks, objective-vs-result evaluation |
-| [bralti-reviewer.md](../agents/bralti-reviewer.md) | `bralti-reviewer` | `false` | **No (Strict)** | Independent quality gate & deliverable verification |
+| Role File (`../agents/`) | `Name` | `EnableWriteTools` | Recommended `Model` | Mutates Code? | Primary Use |
+|---|---|---:|---|---|---|
+| [bralti-problem-analyst.md](../agents/bralti-problem-analyst.md) | `bralti-problem-analyst` | `false` | `flash` (Lite) / `inherit` | **No** | Codebase-grounded problem analysis, ISO 29148 requirements, gap & ambiguity audit |
+| [bralti-research-lead.md](../agents/bralti-research-lead.md) | `bralti-research-lead` | `false` | `flash` / `inherit` | **No** | Technical/scientific research, alternative comparisons, cited recommendations |
+| [bralti-system-architect.md](../agents/bralti-system-architect.md) | `bralti-system-architect` | `false` | `inherit` | **No** | System architecture, component/API/DB design, traceable ADRs |
+| [bralti-dev-lead.md](../agents/bralti-dev-lead.md) | `bralti-dev-lead` | `true` | `inherit` | **Yes** | Implementation planning, specialist breakdown, coding, builds |
+| [bralti-qa-lead.md](../agents/bralti-qa-lead.md) | `bralti-qa-lead` | `true` | `inherit` | **Tests only** | Test strategy, test authoring, executed test verification, defect reports |
+| [bralti-eval-lead.md](../agents/bralti-eval-lead.md) | `bralti-eval-lead` | `true` (read-only checks only) | `inherit` | **No** | Outcome verification, benchmarks, objective-vs-result evaluation |
+| [bralti-reviewer.md](../agents/bralti-reviewer.md) | `bralti-reviewer` | `false` | `inherit` | **No (Strict)** | Independent quality gate & deliverable verification |
 
 > **Why read-only Leads omit write tools:** Structural separation ensures analytical and review agents physically cannot modify source code. They quarantine noisy exploration inside their isolated context and return a condensed, structured Markdown digest for the Orchestrator to persist into `.workshop/`.
 
 ---
 
-## 2. Mandatory Task Assignment Contract (Context Hygiene)
+## 2. Mandatory Task Assignment Contract (Concrete Paths & Context Hygiene)
 
-Every subagent starts with a **fresh, isolated context window**. Pass exact paths and enforce compressed returns (never ask subagents to dump raw file contents or verbose tool logs back to you):
+Every subagent starts with a **fresh, isolated context window**. Pass **concrete, verified file paths** (never unexpanded globs like `src_app/**` in `Authoritative Context Files`, because `read_file` expects exact file paths; reserve globs strictly for `File Ownership` scope rules):
 
 ```markdown
 ### Task Assignment
@@ -32,15 +32,15 @@ Every subagent starts with a **fresh, isolated context window**. Pass exact path
 - **Assigned Agent:** <TypeName or Specialist Role>
 - **Phase:** <Phase 1–6 or Gate Review>
 - **Objective:** <Single clear outcome to achieve>
-- **Authoritative Context Files (Read First):**
+- **Authoritative Context Files (Exact Concrete Paths — NO Globs!):**
   - `.workshop/PROJECT_BRIEF.md`
-  - `.workshop/STACK_PROFILE.md` (mandatory for Phase 3–5 & all coding/infra/design specialists)
-  - `<specific architecture, UI_DESIGN_SPEC.md, or source files>`
-- **Optional Deep Rubric (Read if attached):** `<resolved absolute path from plugin references/roles/ when Standard/Full>`
+  - `.workshop/STACK_PROFILE.md` (mandatory for Phase 3–5 & coding/infra/design specialists)
+  - `<exact file path 1, e.g. src/auth/handler.ts>`
+  - `<exact file path 2, e.g. src/auth/security.test.ts>`
 - **Scope (In Scope):** <Exact work to perform>
 - **Out of Scope:** <Explicit boundaries not to cross>
-- **Dependencies:** <Completed Task IDs and output paths>
-- **File Ownership:** <Exact paths agent may create/edit; "Read-only" if none>
+- **Dependencies:** <Completed Task IDs and exact output paths>
+- **File Ownership:** <Exact files or directory prefixes agent may create/edit; "Read-only" if none>
 - **Expected Deliverables:** <Exact Markdown sections or file changes required>
 - **Acceptance Criteria:**
   1. <Observable, verifiable criterion>

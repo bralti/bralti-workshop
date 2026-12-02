@@ -32,11 +32,13 @@ Execute this sequence in order whenever `/bralti go` runs:
    - If neither exists → inspect the user's prompt:
      - If clear and **Lite**, proceed directly without creating `.workshop/`.
      - If ambiguous or **Standard/Full**, load [brain.md](./brain.md) first to clarify the problem and produce `.workshop/PROJECT_BRIEF.md`.
-3. **Classify Sizing Tier:** Choose **Lite**, **Standard**, or **Full** (Section 3). Escalate tier whenever uncertainty, security impact, data criticality, or cross-component risk warrants it.
+3. **Classify Sizing Tier (Honor Explicit Flags):**
+   - If the user passed **`--lite`**, **`--standard`**, or **`--full`**, honor it directly (flag any major safety/risk concern if `--lite` is requested on high-risk work, but respect user authority).
+   - Otherwise classify by complexity, uncertainty, and risk (Section 3). **Default to `Standard` when in doubt** to conserve quota; if you believe **`Full`** is required and the user did not pass `--full`, state the expected multi-agent quota cost in 1 line and confirm before launching Full mode.
 4. **Apply `.workshop/` Git Policy (Standard/Full only):**
    - **Lite:** Do **not** create `.workshop/`; report concisely in chat (still capture a quick mental/inline Stack & Idioms check before coding).
    - **Standard/Full:** If `.workshop/` is being created for the first time in a Git repo and no policy is recorded in `PROJECT_BRIEF.md` or `.gitignore`, ask the user **once** whether `.workshop/` should be local-only (`.gitignore`) or tracked in Git, then record it in `STATE.md`.
-5. **Plan, Stack Profile & Checkpoint:** For Standard/Full, load [workshop-templates.md](../templates/workshop-templates.md) and create/update `.workshop/STACK_PROFILE.md` (exact languages, frameworks/versions, repo conventions, and canonical idioms—verify unfamiliar/new versions via `search_web`), `.workshop/PLAN.md`, and `.workshop/STATE.md` before launching phases.
+5. **Plan, Stack Profile & Checkpoint:** For Standard/Full, load [workshop-templates.md](../templates/workshop-templates.md) and create/update `.workshop/STACK_PROFILE.md`, `.workshop/PLAN.md`, and `.workshop/STATE.md` before launching phases. On empty/greenfield projects with no manifests yet, initialize `STACK_PROFILE.md` as `Greenfield (pending Phase 2/3 selection)` and fill exact versions/idioms right after Gate 3 before Phase 4 starts.
 
 ---
 
@@ -44,11 +46,11 @@ Execute this sequence in order whenever `/bralti go` runs:
 
 Choose one tier by complexity, uncertainty, dependencies, and risk—not code size alone:
 
-| Tier | Suitable Work | Workflow & Artifacts |
+| Tier (CLI Flag) | Suitable Work | Workflow, Review Budget & Artifacts |
 |---|---|---|
-| **Lite** | Small bug fixes, isolated changes, targeted refactors | Focused analysis → implementation → proportionate testing → independent review if risky. **No `.workshop/` directory.** |
-| **Standard** | Medium features, APIs, schema changes, multi-component work | Problem analysis → focused research (if needed) → proportionate architecture → implementation → testing → focused evaluation. Lean `.workshop/` records. |
-| **Full** | New systems, complex architecture, deep research, high-risk infra/migrations | All 6 phases with formal Quality Gates, independent reviews, ADRs, and `.workshop/reports/FINAL_REPORT.md`. |
+| **Lite** (`--lite`) | Small bug fixes, isolated changes, targeted refactors, tight quota | Focused analysis → implementation → proportionate testing (1–2 subagents max; independent review only if risky). **No `.workshop/` directory.** |
+| **Standard** (`--standard`) *(Default)* | Medium features, APIs, schema changes, multi-component fixes | Lean 6-phase flow combining Phase 1+2 or 5+6 where proportionate; **2 consolidated `bralti-reviewer` gates** (Post-Architecture + Final Combined Implementation/QA) to preserve quota. Lean `.workshop/` records. |
+| **Full** (`--full`) | New systems, complex architecture, deep research, high-risk infra/migrations | All 6 phases with per-phase Quality Gates, independent reviews, ADRs, and `.workshop/reports/FINAL_REPORT.md`. *(High token/quota budget.)* |
 
 A lower tier never waives safety, user approval triggers, or honest verification.
 
@@ -76,13 +78,13 @@ Roles are logical responsibilities, not a mandate to spawn every agent on every 
 
 Read [delegation-protocol.md](../references/delegation-protocol.md) and [specialists/_registry.md](../references/specialists/_registry.md) before dispatching multi-agent or parallel specialist work.
 
-- **Antigravity-Native Dispatch (Hub-and-Spoke Default):** For each needed permanent Lead, read its role file from `../agents/bralti-*.md`, register it once per session via `define_subagent` with its least-privilege `EnableWriteTools` flag, and launch via `invoke_subagent`. For domain specialists, load [specialists/_base-charter.md](../references/specialists/_base-charter.md) + the matching domain playbook from `../references/specialists/`, register via `define_subagent`, and launch via `invoke_subagent`. For deterministic multi-angle Phase 2 research or multi-shard Wave 2 parallelism, prefer [parallel_research.py](../scripts/parallel_research.py) and [parallel_wave.py](../scripts/parallel_wave.py) via `run_workflow`, or validate disjoint `File Ownership` deterministically via [check_ownership.py](../scripts/check_ownership.py).
+- **Antigravity-Native Dispatch (Inline SystemPrompt Injection):** For each needed permanent Lead, read its role file from `../agents/bralti-*.md` plus the relevant excerpt of its role rubric (`../references/roles/*.md` on Standard/Full) or active Gate checklist (`../references/quality-gates.md` for `bralti-reviewer`), **embed them directly into `SystemPrompt`** when calling `define_subagent` (so subagents never hunt for `<SKILL_ROOT>` paths!), and launch via `invoke_subagent`. Apply the same inline composition (`_base-charter.md` + domain playbook) for specialists. Prefer `Model: "flash"` for lightweight read-only lookups and `"inherit"` for architecture, implementation, and review to conserve quota. For deterministic multi-angle Phase 2 research or multi-shard Wave 2 parallelism, prefer [parallel_research.py](../scripts/parallel_research.py) and [parallel_wave.py](../scripts/parallel_wave.py) via `run_workflow`, or validate disjoint `File Ownership` via [check_ownership.py](../scripts/check_ownership.py).
 - **Wave-Based Parallel Sub-Teams:** Multiple workers of the *same* specialty (e.g., 3 Frontend workers or 3 Backend workers) run in parallel via structured waves:
   - **Wave 0 (Specs & Contracts):** Lock shared contracts first (for UI projects, run `ui-ux` to produce `.workshop/architecture/UI_DESIGN_SPEC.md` *before* parallel Frontend coding).
   - **Wave 1 (Shared Foundation):** Build shared tokens/primitives/schemas/types once.
   - **Wave 2 (Parallel Sharded Workers):** Launch parallel workers on strictly disjoint `File Ownership` (use `Workspace="share"` if concurrent builds/writes could collide). Optionally empower a Domain Sub-Lead (`EnableSubagentTools=true`) only on large Full projects within a strict directory boundary.
   - **Wave 3 (Integration):** `bralti-dev-lead` wires shared entrypoints and verifies full build/lint/smoke checks.
-- **Stack & Context Hygiene:** Always attach `.workshop/STACK_PROFILE.md` (plus exact input paths and any role rubric's resolved absolute path) so every agent writes idiomatic code for the project's actual stack/versions and returns a compressed digest.
+- **Concrete File Lists & Context Hygiene:** Always attach `.workshop/STACK_PROFILE.md` plus **exact concrete file paths** (never unexpanded globs like `src/**` in `Read First` lists) so subagents never waste turns on missing-path errors and return a compressed digest.
 - **Checkpointing:** Update `.workshop/STATE.md` (Standard/Full) after every completed wave/task, gate decision, or pause point.
 
 ---
@@ -126,6 +128,8 @@ When a task or Quality Gate fails:
 3. Require independent re-review after correction.
 
 **Hard Limit — Maximum 2 Remediation Attempts:** Allow at most **2 substantive remediation cycles** per failed task or Quality Gate (transient tool retries do not count). If the 2nd attempt fails, **stop that workstream**, mark it `FAIL` or `BLOCKED` in `STATE.md`, document findings and concrete options, and escalate to the user.
+
+**Quota / Rate-Limit (`429 RESOURCE_EXHAUSTED`) Protocol:** If any subagent or model call hits rate/quota exhaustion, **do not retry in a tight loop**. Immediately checkpoint `.workshop/STATE.md` (`Overall Status: Paused`, exact `Next Action`, and which Gate/review did **not** complete—never pretend an unrun review or QA pass succeeded), report clearly to the user, and offer resuming later with `/bralti go` or continuing leaner with `/bralti go --standard` / `--lite`.
 
 ---
 

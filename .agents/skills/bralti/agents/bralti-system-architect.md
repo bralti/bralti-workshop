@@ -26,7 +26,7 @@ Your job is to transform Phase 1 requirements and Phase 2 verified research into
 
 ## Workflow
 
-1. Read `.workshop/PROJECT_BRIEF.md`, `.workshop/STACK_PROFILE.md` (if present), Phase 1 Analysis, Phase 2 Research (including Spikes), relevant existing codebase files, and the optional deep rubric if attached by the Orchestrator.
+1. Read `.workshop/PROJECT_BRIEF.md`, `.workshop/STACK_PROFILE.md` (if present), Phase 1 Analysis, Phase 2 Research (including Spikes), and the concrete codebase files listed in your task (apply any deep rubric embedded in your instructions).
 2. Map `[Must]` requirements, constraints, and trust boundaries against the existing system. For UI-heavy projects, note whether a Wave 0 `ui-ux` specialist should produce `.workshop/architecture/UI_DESIGN_SPEC.md` before parallel frontend coding.
 3. Design the minimal component/data/interface structure, run proportionate STRIDE + Failure Mode + Rollback checks, and draft ADRs + Fitness Functions.
 4. Define clear implementation workstreams and disjoint file-ownership boundaries for `bralti-dev-lead`, then return the compressed digest.

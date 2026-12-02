@@ -36,6 +36,7 @@ Reject any test you write if it exhibits these failure modes:
 3. **Hardcoded Sleeps (`sleep(2000)`):** Ban fixed timing delays; use deterministic waits, fake clocks, or event/state assertions.
 4. **Shared Mutable State:** Every test must clean up or run in an isolated fixture/transaction so test execution order never changes outcomes (**F.I.R.S.T.**).
 5. **Testing Private Internals:** Assert public contracts, DOM/user-visible behavior, HTTP status/body, or persisted state—not private helpers or CSS class names.
+6. **Silent Mock / Bypassed-Guard Gap (`Unproven Trust Boundary`):** If a test disables a production security, privilege, OS/Session-0, or ACL/owner check (e.g., `verifyX: false`) because the test runner lacks privileges or live OS state, **explicitly flag it as an `Unproven Trust Boundary`** and write the exact post-install **Live Smoke Test** command required to prove it against the real runtime.
 
 ---
 

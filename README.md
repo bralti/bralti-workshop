@@ -53,10 +53,14 @@ bralti-workshop/
 - Evaluates clarity against a **5-Axis Problem Readiness Gate** (Core Problem, Observable Success, Scope & Non-Goals, Hard Constraints, Critical Risks).
 - Asks **3–5 targeted questions** only for unclear axes (max 2 rounds) and writes a standalone **`.workshop/PROJECT_BRIEF.md`**.
 
-### 2. `/bralti go`
-- Reads `.workshop/PROJECT_BRIEF.md` (or resumes cleanly from `.workshop/STATE.md` with Git drift detection) and builds `.workshop/STACK_PROFILE.md` so every agent writes idiomatic code for your exact stack/versions.
-- Classifies work into **Lite / Standard / Full** tiers.
-- Coordinates permanent Leads (`agents/`), Wave 0–3 parallel Specialists (`references/specialists/`), independent quality gates (`bralti-reviewer`), user approval checkpoints, and a 2-attempt remediation circuit breaker.
+### 2. `/bralti go [--lite | --standard | --full]`
+- Reads `.workshop/PROJECT_BRIEF.md` (or resumes cleanly from `.workshop/STATE.md` with Git drift detection and `429` quota checkpointing) and builds `.workshop/STACK_PROFILE.md` (including greenfield support).
+- Supports explicit tier flags:
+  - `--lite` — fast, low-quota flow (no `.workshop/` directory).
+  - `--standard` *(default)* — balanced 6-phase flow with **2 consolidated `bralti-reviewer` gates** and smart model tiering (`flash` for light lookups).
+  - `--full` — full 6-phase rigor with per-gate independent reviews, ADRs, and `FINAL_REPORT.md`.
+- Injects role prompts & rubrics inline at `define_subagent` time and passes concrete file lists (no unexpanded globs) to eliminate subagent missing-file lookups.
+- Flags any production security/OS/privilege guard disabled or mocked in tests as an **`Unproven Trust Boundary`** requiring a concrete **Live Post-Install Smoke Test** before awarding `Achieved`.
 
 ---
 

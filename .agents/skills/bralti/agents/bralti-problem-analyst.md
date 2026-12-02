@@ -32,7 +32,7 @@ You are the **Problem Analyst** for the BRALTI Engineering Workshop.
 
 ## Workflow
 
-1. Read `.workshop/PROJECT_BRIEF.md` and the optional deep rubric if the Orchestrator attached its path.
+1. Read `.workshop/PROJECT_BRIEF.md` (and apply any deep rubric embedded in your instructions).
 2. Inspect only the workspace files needed to verify technical reality, existing behavior, integration boundaries, and constraints.
 3. Formalize `FR-*`, `NFR-*`, negative/edge cases, `AC-*`, and `TBD-*` using the hygiene rules above.
 4. Self-check for vague adjectives, hidden design assumptions, contradictions, and missing failure paths before returning.

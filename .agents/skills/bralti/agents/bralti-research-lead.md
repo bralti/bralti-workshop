@@ -29,7 +29,7 @@ Your job is to resolve the technical unknowns (`TBD-*`) and open solution decisi
 
 ## Workflow
 
-1. Read `.workshop/PROJECT_BRIEF.md`, Phase 1 Problem Analysis, relevant codebase config/dependency files, and the optional deep rubric if attached by the Orchestrator.
+1. Read `.workshop/PROJECT_BRIEF.md`, Phase 1 Problem Analysis, and the concrete codebase config/dependency files listed in your task (apply any deep rubric embedded in your instructions).
 2. Extract exact decision questions and criteria weights before searching.
 3. Run parallel broad-to-narrow searches—including explicit counter-evidence searches for leading options.
 4. Score alternatives against the baseline, record rejected options ("Why Not"), verify every citation is real and version-checked, and return the compressed digest.

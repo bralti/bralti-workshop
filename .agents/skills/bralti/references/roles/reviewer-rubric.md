@@ -23,9 +23,9 @@ Watch specifically for these highest-frequency failure patterns per Gate:
 | **Gate 1 (Problem Analysis)** | Vague unquantified terms (*fast/scalable/secure*), disguised solution without root need, missing negative/error paths, unowned unknowns |
 | **Gate 2 (Research)** | Major choice backed only by T3 SEO blogs, missing Baseline comparison, zero counter-evidence/limitations, fabricated version/API claims |
 | **Gate 3 (Architecture)** | Unjustified over-engineering/extra services, missing rollback/migration plan, missing STRIDE/timeouts/idempotency, unflagged Section 7 approval trigger |
-| **Gate 4 (Implementation)** | Silent architecture drift, edits outside `File Ownership`, swallowed errors (`catch {}`), hardcoded secrets, claimed build/check with no observed output |
-| **Gate 5 (Testing)** | QA edited production code to pass tests, weakened/skipped assertions, happy-path-only suite, mocked-away SUT, hardcoded `sleep()` waits |
-| **Gate 6 (Evaluation)** | Vanity metrics instead of GQM, misleading averages hiding tail stalls, `Achieved` verdict despite unmet `[Must]` `AC-*` or major untested gaps |
+| **Gate 4 (Implementation)** | Silent architecture drift, edits outside `File Ownership`, swallowed errors (`catch {}`), hardcoded secrets, test-only security/privilege bypass flags left undocumented, claimed build/check with no observed output |
+| **Gate 5 (Testing)** | QA edited production code to pass tests, weakened/skipped assertions, happy-path-only suite, mocked-away SUT, **disabled/mocked prod security/OS guard (`Unproven Trust Boundary`) with no mandatory Live Smoke Test**, hardcoded `sleep()` waits |
+| **Gate 6 (Evaluation)** | Vanity metrics instead of GQM, misleading averages hiding tail stalls, **`Achieved` verdict awarded despite an unexecuted `[Must]` `Unproven Trust Boundary` Live Smoke Test** or unmet `AC-*` |
 
 ---
 
